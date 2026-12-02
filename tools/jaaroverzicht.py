@@ -44,12 +44,10 @@ tiles = "".join(
 
 PH = json.load(open(HERE / "assets" / "phones.json"))
 PHONES = "".join(
-    f'<div style="display:inline-block;vertical-align:top;width:300px;margin-right:34px;white-space:normal">'
-    f'<div style="width:300px;height:624px;border-radius:46px;background:#2A2724;padding:10px;box-shadow:0 0 0 2px #3A3834">'
-    f'<div style="position:relative;width:280px;height:604px;border-radius:37px;overflow:hidden;background:#EDEAE3">'
+    f'<div class="ph" data-n="{n}" style="position:absolute;left:384px;top:10px;width:312px;height:650px;border-radius:48px;background:#2A2724;padding:11px;box-shadow:0 0 0 2px #3A3834, 0 30px 60px rgba(0,0,0,0.55)">'
+    f'<div style="position:relative;width:290px;height:628px;border-radius:38px;overflow:hidden;background:#EDEAE3">'
     f'<img src="assets/m/{c}.jpg" style="width:100%;display:block">'
-    f'<div style="position:absolute;left:105px;top:9px;width:70px;height:16px;border-radius:8px;background:#121110"></div></div></div>'
-    f'<div style="margin-top:14px;width:300px;text-align:center;color:#EDEAE3;font-weight:600;font-size:19px;line-height:1.2">{n}</div></div>'
+    f'<div style="position:absolute;left:107px;top:10px;width:76px;height:18px;border-radius:9px;background:#121110"></div></div></div>'
     for c, n in PH)
 REVIEWS = [
     ("Binnen een uur aangepakt en opgelost", "Bé van Veen"), ("Hele mooie website", "Andries Nijdam"),
@@ -68,14 +66,20 @@ scenes = [
     # 1 Dit was 2026
     label("Jaaroverzicht") + head([("Dit was", False), ("2026.", True)], 230, 236, 330)
     + '<div class="pop" style="position:absolute;left:88px;top:860px;width:880px;color:#EDEAE3;font-weight:500;font-size:36px;line-height:1.35">Een jaar om nooit te vergeten. Dit hebben we samen met jullie neergezet.</div>',
-    # 2 Nieuwe naam
+    # 2 Nieuwe naam: old logo, brass wipe, new logo (old logo only if the file is there)
     label("Rebranding") + head([("Nieuwe", False), ("naam.", True)], 150, 160, 230)
-    + '<img class="pop" src="assets/oss-logo-op-donker.png" style="position:absolute;left:330px;top:590px;width:420px">'
-    + '<div class="pop" style="position:absolute;left:88px;top:1030px;width:904px;text-align:center;color:#EDEAE3;font-weight:500;font-size:34px">Nieuwe huisstijl. Nieuwe website.</div>',
+    + ('<div class="pop" style="position:absolute;left:100px;top:580px;width:880px;height:440px">'
+       '<div id="oldlogo" style="position:absolute;left:0;top:110px;width:880px;height:220px;border-radius:26px;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><img src="assets/old-logo.png" style="width:780px"></div>'
+       '<img id="newlogo" src="assets/oss-logo-op-donker.png" style="position:absolute;left:220px;top:0;width:440px;height:440px;object-fit:contain;clip-path:inset(0 100% 0 0)">'
+       '<div id="wipe" style="position:absolute;top:-20px;bottom:-20px;left:0;width:26px;background:#C9A45C;opacity:0"></div></div>'
+       '<div id="lgtag" class="pop" style="position:absolute;left:0;width:1080px;top:1040px;text-align:center;color:#9A958C;font-weight:600;font-size:20px;letter-spacing:5px;text-transform:uppercase">Voorheen</div>'
+       if (HERE / "assets" / "old-logo.png").exists() else
+       '<img class="pop" src="assets/oss-logo-op-donker.png" style="position:absolute;left:330px;top:590px;width:420px">')
+    + '<div class="pop" style="position:absolute;left:88px;top:1090px;width:904px;text-align:center;color:#EDEAE3;font-weight:500;font-size:34px">Nieuwe huisstijl. Nieuwe website.</div>',
     # 3 Nieuwe websites: a belt of phones moving left to right
     label("Websites en webshops") + head([("Websites die", False), ("we bouwden.", True)], 110, 118, 220)
-    + '<div class="pop" style="position:absolute;left:0;top:470px;width:1080px;height:700px;overflow:hidden">'
-    + '<div id="belt" style="position:absolute;left:0;top:0;height:700px;white-space:nowrap">' + PHONES + '</div></div>',
+    + '<div class="pop" id="stage" style="position:absolute;left:0;top:466px;width:1080px;height:680px;perspective:1400px">' + PHONES + '</div>'
+    + '<div id="pname" class="pop" style="position:absolute;left:0;width:1080px;top:1138px;text-align:center;color:#EDEAE3;font-weight:600;font-size:23px;letter-spacing:1px"></div>',
     # 4 Reviews: they pop up like fireworks
     label("Reviews") + head([("4,9 op", False), ("Google.", True)], 150, 158, 220)
     + '<div id="revs" style="position:absolute;inset:0"></div>',
@@ -84,8 +88,8 @@ scenes = [
     + '<div class="pop" style="position:absolute;left:88px;top:860px;width:880px;color:#EDEAE3;font-weight:500;font-size:36px;line-height:1.35">Bedankt aan al onze klanten, partners en volgers. Fijne jaarwisseling.</div>',
 ]
 # scene windows (start, end); the last one holds to the end
-WIN = [(0.0, 3.6), (3.6, 7.6), (7.6, 18.2), (18.2, 27.4), (27.4, 99)]
-DUR = 31.5
+WIN = [(0.0, 3.6), (3.6, 7.6), (7.6, 21.6), (21.6, 30.8), (30.8, 99)]
+DUR = 35.5
 
 html = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
 .scene{{position:absolute;inset:0;opacity:0}}
@@ -110,11 +114,24 @@ for (let i = 0; i < 90; i++) {{
   d.style.background = COLS[Math.floor(rnd(i, 3) * 4)]; fx.appendChild(d);
   conf.push({{d, x: rnd(i, 4) * 1080, a: (rnd(i, 5) - 0.5) * 2.4, v: 700 + rnd(i, 6) * 700, sp: 120 + rnd(i, 7) * 160, ph: rnd(i, 8) * 6.28, r: rnd(i, 9) * 720}});
 }}
+
+const FIRE = [[31.2,300,520],[31.9,790,430],[32.6,540,300],[33.3,860,680],[34.0,230,720],[34.6,640,560]];
+const FW = FIRE.map(([t0, x, y], f) => {{
+  const sp = [];
+  for (let k = 0; k < 44; k++) {{ const s = document.createElement('div'); s.className = 'c'; s.style.width = s.style.height = "10px"; s.style.borderRadius = "50%"; s.style.background = (k + f) % 3 ? '#C9A45C' : '#EDEAE3'; s.style.opacity = 0; s.style.boxShadow = '0 0 10px rgba(201,164,92,0.8)'; fx.appendChild(s); sp.push({{s, a: k / 44 * 6.283, v: 230 + rnd(f, k) * 90}}); }}
+  return {{t0, x, y, sp}};
+}});
+function fireworks(t) {{
+  FW.forEach(w => {{ const b = (t - w.t0) / 1.3;
+    w.sp.forEach(p => {{ if (b < 0 || b > 1) {{ p.s.style.opacity = 0; return; }}
+      const r = out(b) * p.v; p.s.style.left = (w.x + Math.cos(p.a) * r) + 'px'; p.s.style.top = (w.y + Math.sin(p.a) * r + 140 * b * b) + 'px';
+      p.s.style.opacity = (1 - b) * (0.7 + 0.3 * Math.sin(t * 40 + p.a * 5)); }}); }});
+}}
 function confetti(t) {{
   conf.forEach((p, i) => {{
     let x, y, o = 1;
     const b = t - 0.4;                      // opening burst from the centre
-    const rain = t - 27.6;                  // rain in the closing scene
+    const rain = t - 31.0;                  // rain in the closing scene
     if (rain > 0) {{
       y = ((rnd(i, 10) * 1500) + rain * p.sp) % 1450 - 60; x = p.x + Math.sin(rain * 2 + p.ph) * 30; o = 0.85;
     }} else if (b > 0 && b < 2.6) {{
@@ -174,11 +191,33 @@ function frame(t) {{
       el.style.opacity = k; el.style.transform = `translateY(${{(1 - k) * 24}}px) scale(${{0.96 + 0.04 * k}})`;
     }});
   }});
-  const belt = document.getElementById('belt');
-  if (belt) {{ const bw = belt.scrollWidth; const lt = t - 7.6; const k = Math.max(0, Math.min(1, (lt - 0.6) / 9.6));
-    belt.style.transform = `translateX(${{-bw + 1080 * 0.5 + k * (bw)}}px)`; }}
-  reviews(t - 18.2);
+  const nl = document.getElementById('newlogo');
+  if (nl) {{ const lt = t - 3.6, k = ease((lt - 1.9) / 0.7);
+    const vis = Math.max(0, Math.min(1, (k * 880 - 220) / 440)); nl.style.clipPath = `inset(0 ${{(1 - vis) * 100}}% 0 0)`;
+    document.getElementById('oldlogo').style.clipPath = `inset(0 0 0 ${{k * 100}}%)`;
+    const wp = document.getElementById('wipe'); wp.style.left = (k * 880 - 13) + 'px'; wp.style.opacity = (k > 0 && k < 1) ? 1 : 0;
+    document.getElementById('lgtag').textContent = k > 0.5 ? 'Nu: Online Sales Specialist' : 'Voorheen'; }}
+  const phs = [...document.querySelectorAll('.ph')];
+  if (phs.length) {{
+    const lt = t - 7.6, N = phs.length;
+    const u = Math.max(0, Math.min(1, (lt - 0.6) / 12.9));
+    const A = 0.12, s = u < A ? u * u / (2 * A * (1 - A)) : (u < 1 - A ? (u - A / 2) / (1 - A) : 1 - (1 - u) * (1 - u) / (2 * A * (1 - A)));
+    const c = (N - 1) * s;
+    let best = 0, bd = 99;
+    phs.forEach((el, i) => {{
+      const d = i - c, ad = Math.abs(d);
+      const sc = Math.max(0.5, 1 - 0.2 * ad), x = d * 300;
+      el.style.transform = `translateX(${{x}}px) scale(${{sc}}) rotateY(${{Math.max(-45, Math.min(45, -d * 22))}}deg)`;
+      el.style.zIndex = String(1000 - Math.round(ad * 100));
+      el.style.opacity = ad > 3.2 ? 0 : (ad > 2.2 ? 1 - (ad - 2.2) : 1);
+      el.style.filter = `brightness(${{1 - Math.min(0.5, ad * 0.22)}})`;
+      if (ad < bd) {{ bd = ad; best = i; }}
+    }});
+    const pn = document.getElementById('pname'); pn.textContent = phs[best].dataset.n;
+  }}
+  reviews(t - 21.6);
   confetti(t);
+  fireworks(t);
 }}
 </script></body></html>"""
 
@@ -198,11 +237,18 @@ with sync_playwright() as p:
         pg.evaluate("t => frame(t)", n / FPS)
         pg.screenshot(path=str(frames / f"f{n:04d}.png"), clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
     if still:  # still for Google and Pinterest: closing scene without confetti
-        pg.evaluate("t => { frame(t); document.getElementById('fx').style.display = 'none'; }", 31.0)
+        pg.evaluate("t => { frame(t); document.getElementById('fx').style.display = 'none'; }", 35.0)
         pg.screenshot(path=still, clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
     b.close()
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(frames / "f%04d.png"),
-                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-movflags", "+faststart", out], check=True)
+from sfx import make_audio_music as make_audio
+ev = [(0.35, "bang"), (3.5, "whoosh"), (5.45, "whoosh"), (7.5, "whoosh"), (21.5, "whoosh"), (30.7, "whoosh")]
+ev += [(7.6 + 0.7 + k * 0.42, "tick") for k in range(len(PH))]
+ev += [(21.6 + 0.9 + i * 0.36, "pop") for i in range(len(REVIEWS))]
+ev += [(t0 - 0.05, "bang") for t0 in (31.2, 31.9, 32.6, 33.3, 34.0, 34.6)]
+wav = str(HERE / "audio.wav")
+make_audio(DUR, ev, wav)
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(frames / "f%04d.png"), "-i", wav,
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
 shutil.rmtree(frames, ignore_errors=True)
 page.unlink()
 print("ok", out)
