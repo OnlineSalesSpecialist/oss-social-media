@@ -42,6 +42,28 @@ tiles = "".join(
     f'<div style="margin-top:8px;color:#EDEAE3;font-weight:600;font-size:20px;letter-spacing:1px">{n}</div></div>'
     for i, (c, n) in enumerate(CLIENTS))
 
+PH = json.load(open(HERE / "assets" / "phones.json"))
+PHONES = "".join(
+    f'<div style="display:inline-block;vertical-align:top;width:300px;margin-right:34px;white-space:normal">'
+    f'<div style="width:300px;height:624px;border-radius:46px;background:#2A2724;padding:10px;box-shadow:0 0 0 2px #3A3834">'
+    f'<div style="position:relative;width:280px;height:604px;border-radius:37px;overflow:hidden;background:#EDEAE3">'
+    f'<img src="assets/m/{c}.jpg" style="width:100%;display:block">'
+    f'<div style="position:absolute;left:105px;top:9px;width:70px;height:16px;border-radius:8px;background:#121110"></div></div></div>'
+    f'<div style="margin-top:14px;width:300px;text-align:center;color:#EDEAE3;font-weight:600;font-size:19px;line-height:1.2">{n}</div></div>'
+    for c, n in PH)
+REVIEWS = [
+    ("Binnen een uur aangepakt en opgelost", "Bé van Veen"), ("Hele mooie website", "Andries Nijdam"),
+    ("Top bedrijf super service zeer goed", "Peter Schreuder"), ("Een fantastische ervaring", "Trap Cosmetics"),
+    ("Goed geluisterd naar mijn wensen", "Metaalhandel Groningen"), ("Snel en vakkundig opgelost", "Erwin Bakker"),
+    ("Steven denkt goed mee", "Michael Rouwkema"), ("Heel blij met het resultaat", "Willem O."),
+    ("Super mooie professionele website", "Esther Deekens"), ("Echt een vakman in zijn werk", "Rosaline McDonald"),
+    ("Fijne samenwerking en snelle reactie", "Hugo Blokzijl"), ("Hij luistert goed", "DARO Interior"),
+    ("Heel erg blij met het resultaat", "Robin Kruijer"), ("Altijd bereikbaar", "M W"),
+    ("Denkt in mogelijkheden", "Fight sportswear"), ("Zeer goede communicatie", "Schildersbedrijf Het Hoge Noorden"),
+    ("Makkelijk en overzichtelijk gebouwd", "Remon Meerer"), ("Fijne samenwerking, zeker aan te raden", "Mirthe van de Ven"),
+    ("Zeer tevreden over het resultaat en de samenwerking", "Alwin Prenger"), ("Korte lijnen", "Richard Berghuis"),
+]
+
 scenes = [
     # 1 Dit was 2026
     label("Jaaroverzicht") + head([("Dit was", False), ("2026.", True)], 230, 236, 330)
@@ -50,24 +72,20 @@ scenes = [
     label("Rebranding") + head([("Nieuwe", False), ("naam.", True)], 150, 160, 230)
     + '<img class="pop" src="assets/oss-logo-op-donker.png" style="position:absolute;left:330px;top:590px;width:420px">'
     + '<div class="pop" style="position:absolute;left:88px;top:1030px;width:904px;text-align:center;color:#EDEAE3;font-weight:500;font-size:34px">Nieuwe huisstijl. Nieuwe website.</div>',
-    # 3 Nieuwe websites
-    label("Opgeleverd") + head([("Websites die", False), ("we bouwden.", True)], 120, 130, 230)
-    + tiles
-    + '<div class="pop" style="position:absolute;left:88px;top:1150px;color:#9A958C;font-weight:600;font-size:20px;letter-spacing:4px;text-transform:uppercase">En nog veel meer op /klantcases</div>',
-    # 4 Reviews
-    label("Reviews") + head([("4,9 op", False), ("Google.", True)], 170, 180, 260)
-    + '<div class="pop" style="position:absolute;left:88px;top:660px;display:flex;gap:14px">' + BIGSTAR * 5 + '</div>'
-    + '<div class="pop" style="position:absolute;left:88px;top:790px;width:904px;color:#EDEAE3;font-weight:500;font-size:40px;line-height:1.3">"Super mooie professionele website voor ons gemaakt."</div>'
-    + '<div class="pop" style="position:absolute;left:88px;top:905px;color:#9A958C;font-weight:600;font-size:20px;letter-spacing:4px;text-transform:uppercase">Esther Deekens, RFRM Pilates</div>'
-    + '<div class="pop" style="position:absolute;left:88px;top:980px;width:904px;color:#EDEAE3;font-weight:500;font-size:40px;line-height:1.3">"Hij luistert goed."</div>'
-    + '<div class="pop" style="position:absolute;left:88px;top:1045px;color:#9A958C;font-weight:600;font-size:20px;letter-spacing:4px;text-transform:uppercase">DARO Interior</div>',
+    # 3 Nieuwe websites: a belt of phones moving left to right
+    label("Websites en webshops") + head([("Websites die", False), ("we bouwden.", True)], 110, 118, 220)
+    + '<div class="pop" style="position:absolute;left:0;top:470px;width:1080px;height:700px;overflow:hidden">'
+    + '<div id="belt" style="position:absolute;left:0;top:0;height:700px;white-space:nowrap">' + PHONES + '</div></div>',
+    # 4 Reviews: they pop up like fireworks
+    label("Reviews") + head([("4,9 op", False), ("Google.", True)], 150, 158, 220)
+    + '<div id="revs" style="position:absolute;inset:0"></div>',
     # 5 Op naar 2027
     label("Bedankt") + head([("Op naar", False), ("2027.", True)], 230, 236, 330)
     + '<div class="pop" style="position:absolute;left:88px;top:860px;width:880px;color:#EDEAE3;font-weight:500;font-size:36px;line-height:1.35">Bedankt aan al onze klanten, partners en volgers. Fijne jaarwisseling.</div>',
 ]
 # scene windows (start, end); the last one holds to the end
-WIN = [(0.0, 3.6), (3.6, 7.6), (7.6, 12.2), (12.2, 16.2), (16.2, 99)]
-DUR = 20.0
+WIN = [(0.0, 3.6), (3.6, 7.6), (7.6, 18.2), (18.2, 27.4), (27.4, 99)]
+DUR = 31.5
 
 html = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
 .scene{{position:absolute;inset:0;opacity:0}}
@@ -96,7 +114,7 @@ function confetti(t) {{
   conf.forEach((p, i) => {{
     let x, y, o = 1;
     const b = t - 0.4;                      // opening burst from the centre
-    const rain = t - 16.4;                  // rain in the closing scene
+    const rain = t - 27.6;                  // rain in the closing scene
     if (rain > 0) {{
       y = ((rnd(i, 10) * 1500) + rain * p.sp) % 1450 - 60; x = p.x + Math.sin(rain * 2 + p.ph) * 30; o = 0.85;
     }} else if (b > 0 && b < 2.6) {{
@@ -107,6 +125,34 @@ function confetti(t) {{
     p.d.style.transform = `rotate(${{p.r + t * 360 * (i % 2 ? 1 : -1)}}deg)`;
   }});
 }}
+
+const REV = {json.dumps(REVIEWS)};
+const revs = document.getElementById('revs');
+const SLOTS = [[88,590],[560,610],[130,745],[580,765],[88,900],[540,920],[170,1040],[590,1050]];
+const R = REV.map(([q, a], i) => {{
+  const d = document.createElement('div');
+  d.style.cssText = 'position:absolute;width:430px;padding:18px 22px;border-radius:18px;background:#1C1A18;border:2px solid #3A3834;opacity:0;transform-origin:center';
+  d.innerHTML = '<div style="color:#C9A45C;font-size:22px;letter-spacing:3px">\u2605\u2605\u2605\u2605\u2605</div>'
+    + '<div style="margin-top:6px;color:#EDEAE3;font-weight:600;font-size:27px;line-height:1.25">"' + q + '"</div>'
+    + '<div style="margin-top:8px;color:#9A958C;font-weight:600;font-size:15px;letter-spacing:3px;text-transform:uppercase">' + a + '</div>';
+  const [x, y] = SLOTS[i % SLOTS.length]; d.style.left = x + 'px'; d.style.top = y + 'px'; revs.appendChild(d);
+  const sp = [];
+  for (let k = 0; k < 14; k++) {{ const s = document.createElement('div'); s.className = 'c'; s.style.width = s.style.height = '7px'; s.style.borderRadius = '50%'; s.style.background = k % 3 ? '#C9A45C' : '#EDEAE3'; s.style.opacity = 0; revs.appendChild(s); sp.push({{s, a: k / 14 * 6.283 + rnd(i, k) * 0.3, v: 120 + rnd(k, i) * 90}}); }}
+  return {{d, sp, x: x + 215, y: y + 70, t0: 0.9 + i * 0.36}};
+}});
+function reviews(lt) {{
+  R.forEach(r => {{
+    const u = lt - r.t0;
+    const show = u < 0 ? 0 : (u < 0.25 ? out(u / 0.25) : (u < 2.4 ? 1 : 1 - out((u - 2.4) / 0.4)));
+    r.d.style.opacity = show; r.d.style.transform = `scale(${{0.6 + 0.4 * Math.min(1, out(u / 0.3))}})`;
+    const b = u / 0.9;
+    r.sp.forEach(p => {{
+      if (b < 0 || b > 1) {{ p.s.style.opacity = 0; return; }}
+      const rr = out(b) * p.v; p.s.style.left = (r.x + Math.cos(p.a) * rr * 1.6) + 'px'; p.s.style.top = (r.y + Math.sin(p.a) * rr + 60 * b * b) + 'px'; p.s.style.opacity = 1 - b;
+    }});
+  }});
+}}
+
 function frame(t) {{
   WIN.forEach(([a, e], i) => {{
     const s = document.getElementById('s' + i);
@@ -128,6 +174,10 @@ function frame(t) {{
       el.style.opacity = k; el.style.transform = `translateY(${{(1 - k) * 24}}px) scale(${{0.96 + 0.04 * k}})`;
     }});
   }});
+  const belt = document.getElementById('belt');
+  if (belt) {{ const bw = belt.scrollWidth; const lt = t - 7.6; const k = Math.max(0, Math.min(1, (lt - 0.6) / 9.6));
+    belt.style.transform = `translateX(${{-bw + 1080 * 0.5 + k * (bw)}}px)`; }}
+  reviews(t - 18.2);
   confetti(t);
 }}
 </script></body></html>"""
@@ -148,7 +198,7 @@ with sync_playwright() as p:
         pg.evaluate("t => frame(t)", n / FPS)
         pg.screenshot(path=str(frames / f"f{n:04d}.png"), clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
     if still:  # still for Google and Pinterest: closing scene without confetti
-        pg.evaluate("t => { frame(t); document.getElementById('fx').style.display = 'none'; }", 19.5)
+        pg.evaluate("t => { frame(t); document.getElementById('fx').style.display = 'none'; }", 31.0)
         pg.screenshot(path=still, clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
     b.close()
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(frames / "f%04d.png"),
