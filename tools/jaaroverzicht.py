@@ -88,8 +88,8 @@ scenes = [
     + '<div class="pop" style="position:absolute;left:88px;top:860px;width:880px;color:#EDEAE3;font-weight:500;font-size:36px;line-height:1.35">Bedankt aan al onze klanten, partners en volgers. Fijne jaarwisseling.</div>',
 ]
 # scene windows (start, end); the last one holds to the end
-WIN = [(0.0, 3.6), (3.6, 7.6), (7.6, 21.6), (21.6, 30.8), (30.8, 99)]
-DUR = 35.5
+WIN = [(0.0, 3.6), (3.6, 7.6), (7.6, 18.6), (18.6, 28.2), (28.2, 99)]
+DUR = 33.0
 
 html = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
 .scene{{position:absolute;inset:0;opacity:0}}
@@ -115,7 +115,7 @@ for (let i = 0; i < 90; i++) {{
   conf.push({{d, x: rnd(i, 4) * 1080, a: (rnd(i, 5) - 0.5) * 2.4, v: 700 + rnd(i, 6) * 700, sp: 120 + rnd(i, 7) * 160, ph: rnd(i, 8) * 6.28, r: rnd(i, 9) * 720}});
 }}
 
-const FIRE = [[31.2,300,520],[31.9,790,430],[32.6,540,300],[33.3,860,680],[34.0,230,720],[34.6,640,560]];
+const FIRE = [[28.6,300,520],[29.3,790,430],[30.0,540,300],[30.7,860,680],[31.4,230,720],[32.0,640,560]];
 const FW = FIRE.map(([t0, x, y], f) => {{
   const sp = [];
   for (let k = 0; k < 44; k++) {{ const s = document.createElement('div'); s.className = 'c'; s.style.width = s.style.height = "10px"; s.style.borderRadius = "50%"; s.style.background = (k + f) % 3 ? '#C9A45C' : '#EDEAE3'; s.style.opacity = 0; s.style.boxShadow = '0 0 10px rgba(201,164,92,0.8)'; fx.appendChild(s); sp.push({{s, a: k / 44 * 6.283, v: 230 + rnd(f, k) * 90}}); }}
@@ -131,7 +131,7 @@ function confetti(t) {{
   conf.forEach((p, i) => {{
     let x, y, o = 1;
     const b = t - 0.4;                      // opening burst from the centre
-    const rain = t - 31.0;                  // rain in the closing scene
+    const rain = t - 28.4;                  // rain in the closing scene
     if (rain > 0) {{
       y = ((rnd(i, 10) * 1500) + rain * p.sp) % 1450 - 60; x = p.x + Math.sin(rain * 2 + p.ph) * 30; o = 0.85;
     }} else if (b > 0 && b < 2.6) {{
@@ -145,22 +145,22 @@ function confetti(t) {{
 
 const REV = {json.dumps(REVIEWS)};
 const revs = document.getElementById('revs');
-const SLOTS = [[88,590],[560,610],[130,745],[580,765],[88,900],[540,920],[170,1040],[590,1050]];
+const SLOTS = [[50,575],[540,600],[90,745],[520,770],[50,905],[540,925],[110,995],[520,1005]];
 const R = REV.map(([q, a], i) => {{
   const d = document.createElement('div');
-  d.style.cssText = 'position:absolute;width:430px;padding:18px 22px;border-radius:18px;background:#1C1A18;border:2px solid #3A3834;opacity:0;transform-origin:center';
-  d.innerHTML = '<div style="color:#C9A45C;font-size:22px;letter-spacing:3px">\u2605\u2605\u2605\u2605\u2605</div>'
-    + '<div style="margin-top:6px;color:#EDEAE3;font-weight:600;font-size:27px;line-height:1.25">"' + q + '"</div>'
-    + '<div style="margin-top:8px;color:#9A958C;font-weight:600;font-size:15px;letter-spacing:3px;text-transform:uppercase">' + a + '</div>';
+  d.style.cssText = 'position:absolute;width:490px;padding:20px 24px;border-radius:20px;background:#1C1A18;border:2px solid #3A3834;opacity:0;transform-origin:center';
+  d.innerHTML = '<div style="color:#C9A45C;font-size:27px;letter-spacing:3px">\u2605\u2605\u2605\u2605\u2605</div>'
+    + '<div style="margin-top:6px;color:#EDEAE3;font-weight:600;font-size:34px;line-height:1.22">"' + q + '"</div>'
+    + '<div style="margin-top:8px;color:#9A958C;font-weight:600;font-size:17px;letter-spacing:3px;text-transform:uppercase">' + a + '</div>';
   const [x, y] = SLOTS[i % SLOTS.length]; d.style.left = x + 'px'; d.style.top = y + 'px'; revs.appendChild(d);
   const sp = [];
   for (let k = 0; k < 14; k++) {{ const s = document.createElement('div'); s.className = 'c'; s.style.width = s.style.height = '7px'; s.style.borderRadius = '50%'; s.style.background = k % 3 ? '#C9A45C' : '#EDEAE3'; s.style.opacity = 0; revs.appendChild(s); sp.push({{s, a: k / 14 * 6.283 + rnd(i, k) * 0.3, v: 120 + rnd(k, i) * 90}}); }}
-  return {{d, sp, x: x + 215, y: y + 70, t0: 0.9 + i * 0.36}};
+  return {{d, sp, x: x + 245, y: y + 80, t0: 0.8 + i * 0.42}};
 }});
 function reviews(lt) {{
   R.forEach(r => {{
     const u = lt - r.t0;
-    const show = u < 0 ? 0 : (u < 0.25 ? out(u / 0.25) : (u < 2.4 ? 1 : 1 - out((u - 2.4) / 0.4)));
+    const show = u < 0 ? 0 : (u < 0.25 ? out(u / 0.25) : (u < 2.0 ? 1 : 1 - out((u - 2.0) / 0.4)));
     r.d.style.opacity = show; r.d.style.transform = `scale(${{0.6 + 0.4 * Math.min(1, out(u / 0.3))}})`;
     const b = u / 0.9;
     r.sp.forEach(p => {{
@@ -200,7 +200,7 @@ function frame(t) {{
   const phs = [...document.querySelectorAll('.ph')];
   if (phs.length) {{
     const lt = t - 7.6, N = phs.length;
-    const u = Math.max(0, Math.min(1, (lt - 0.6) / 12.9));
+    const u = Math.max(0, Math.min(1, (lt - 0.5) / 9.9));
     const A = 0.12, s = u < A ? u * u / (2 * A * (1 - A)) : (u < 1 - A ? (u - A / 2) / (1 - A) : 1 - (1 - u) * (1 - u) / (2 * A * (1 - A)));
     const c = (N - 1) * s;
     let best = 0, bd = 99;
@@ -215,7 +215,7 @@ function frame(t) {{
     }});
     const pn = document.getElementById('pname'); pn.textContent = phs[best].dataset.n;
   }}
-  reviews(t - 21.6);
+  reviews(t - 18.6);
   confetti(t);
   fireworks(t);
 }}
@@ -237,14 +237,14 @@ with sync_playwright() as p:
         pg.evaluate("t => frame(t)", n / FPS)
         pg.screenshot(path=str(frames / f"f{n:04d}.png"), clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
     if still:  # still for Google and Pinterest: closing scene without confetti
-        pg.evaluate("t => { frame(t); document.getElementById('fx').style.display = 'none'; }", 35.0)
+        pg.evaluate("t => { frame(t); document.getElementById('fx').style.display = 'none'; }", 32.6)
         pg.screenshot(path=still, clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
     b.close()
-from sfx import make_audio_music as make_audio
-ev = [(0.35, "bang"), (3.5, "whoosh"), (5.45, "whoosh"), (7.5, "whoosh"), (21.5, "whoosh"), (30.7, "whoosh")]
+from sfx import make_audio_music2 as make_audio
+ev = [(0.35, "bang"), (3.5, "whoosh"), (5.45, "whoosh"), (7.5, "whoosh"), (18.5, "whoosh"), (28.1, "whoosh")]
 ev += [(7.6 + 0.7 + k * 0.42, "tick") for k in range(len(PH))]
-ev += [(21.6 + 0.9 + i * 0.36, "pop") for i in range(len(REVIEWS))]
-ev += [(t0 - 0.05, "bang") for t0 in (31.2, 31.9, 32.6, 33.3, 34.0, 34.6)]
+ev += [(18.6 + 0.8 + i * 0.42, "pop") for i in range(len(REVIEWS))]
+ev += [(t0 - 0.05, "bang") for t0 in (28.6, 29.3, 30.0, 30.7, 31.4, 32.0)]
 wav = str(HERE / "audio.wav")
 make_audio(DUR, ev, wav)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(frames / "f%04d.png"), "-i", wav,

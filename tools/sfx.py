@@ -147,3 +147,78 @@ def make_audio_music(duration, events, out_wav, seed=7):
     st = np.stack([mix, mix], axis=1)
     with wave.open(out_wav, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes())
+
+
+def _lowpass(x, cutoff):
+    from scipy.signal import lfilter
+    a = np.exp(-2 * np.pi * cutoff / SR)
+    return lfilter([1 - a], [1, -a], x)
+
+
+def _reverb(x, seconds=1.6, wet=0.3, rng=None):
+    rng = rng or np.random.default_rng(1)
+    n = int(SR * seconds)
+    ir = rng.standard_normal(n) * np.exp(-np.arange(n) / SR / (seconds / 4))
+    ir /= np.sqrt(np.sum(ir ** 2))
+    from scipy.signal import fftconvolve
+    wetsig = fftconvolve(x, ir)
+    dry = np.concatenate([x, np.zeros(len(wetsig) - len(x))])
+    out = dry * (1 - wet) + wetsig * wet
+    return out
+
+
+def firework(rng):
+    """Launch whistle, deep boom with crack, and a long crackling tail, with some reverb."""
+    pre = 0.7
+    n = int(SR * (pre + 2.6))
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    # launch: thin rising whistle with air
+    k = int(SR * pre)
+    tw = np.arange(k) / SR
+    f = 700 + 1500 * (tw / pre) ** 1.5
+    whistle = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.10 + rng.standard_normal(k) * 0.05
+    whistle *= np.minimum(1, tw / 0.1) * (0.4 + 0.6 * tw / pre)
+    out[:k] += whistle
+    # boom: low noise thump plus sharp crack
+    b = int(SR * 1.6)
+    noise = rng.standard_normal(b)
+    low = _lowpass(noise, 180) * 9 * env(b, 0.002, 0.35)
+    thump = np.sin(2 * np.pi * 42 * np.arange(b) / SR) * env(b, 0.002, 0.25) * 0.9
+    crack = noise * env(b, 0.0003, 0.018) * 0.9
+    out[k:k + b] += low + thump + crack
+    # crackle tail: many tiny bright pops, thinning out
+    for _ in range(260):
+        d = 0.25 + rng.exponential(0.55)
+        i = k + int(SR * d)
+        if i >= n - 200: continue
+        L = int(SR * (0.002 + rng.random() * 0.004))
+        click = rng.standard_normal(L) * np.exp(-np.arange(L) / (L / 3))
+        out[i:i + L] += click * (0.35 + rng.random() * 0.4) * np.exp(-d / 1.4)
+    out = _reverb(out, 1.8, 0.28, rng)[:n]
+    return out
+
+
+def make_audio_music2(duration, events, out_wav, seed=7):
+    """Music bed plus realistic fireworks (bang events start their launch 0.7 s early)."""
+    rng = np.random.default_rng(seed)
+    n = int(SR * duration)
+    L = music(duration) * 0.75
+    R = L.copy()
+    for t0, kind in events:
+        if kind == "bang":
+            s = firework(rng) * 0.9; start = t0 - 0.7; pan = rng.uniform(-0.6, 0.6)
+        elif kind == "pop":
+            s = pop(rng) * 0.5; start = t0; pan = rng.uniform(-0.4, 0.4)
+        elif kind == "whoosh":
+            s = whoosh(rng) * 0.3; start = t0; pan = 0.0
+        else:
+            continue
+        i = int(max(0, start) * SR)
+        if i >= n: continue
+        m = min(len(s), n - i)
+        L[i:i + m] += s[:m] * (1 - pan) ; R[i:i + m] += s[:m] * (1 + pan)
+    peak = max(np.percentile(np.abs(L), 99.7), np.percentile(np.abs(R), 99.7), 1e-6)
+    st = np.stack([np.tanh(L / peak * 0.9), np.tanh(R / peak * 0.9)], axis=1) * 0.9
+    with wave.open(out_wav, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes())
