@@ -6,7 +6,7 @@ A string of twinkling lights, falling snow, and a tree of brass lights that
 builds up from the bottom with a star on top. Headline FIJNE KERST. with the
 brass ribbon behind KERST. No music: Steven adds it himself.
 """
-import json, math, pathlib, shutil, subprocess, sys
+import json, math, os, pathlib, shutil, subprocess, sys
 from playwright.sync_api import sync_playwright
 from build import CSS
 
@@ -104,7 +104,7 @@ page.write_text(html)
 frames = HERE / "frames-kerst2"
 shutil.rmtree(frames, ignore_errors=True)
 frames.mkdir()
-FPS, DUR = 30, 10.0
+FPS, DUR = 30, float(os.environ.get("KERST_DUR", "10.0"))
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/opt/google/chrome/chrome", args=["--allow-file-access-from-files"])
     pg = b.new_page(viewport={"width": 1080, "height": 1350})
