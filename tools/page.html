@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:600;src:url(node_modules/@fontsource/dm-sans/files/dm-sans-latin-600-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:500;src:url(node_modules/@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#121110}
+#root{position:relative;width:1080px;height:1350px;background:#121110;overflow:hidden;font-family:'DM Sans'}
+.label{position:absolute;left:88px;top:88px;height:56px;padding:0 28px;border-radius:28px;background:#2A2724;
+  color:#C9A45C;font-weight:600;font-size:22px;letter-spacing:5px;display:flex;align-items:center;text-transform:uppercase}
+.icon{position:absolute;left:856px;top:60px;width:148px;height:156px}
+.head{position:absolute;left:88px;font-family:Anton;color:#EDEAE3;text-transform:uppercase;letter-spacing:0}
+.head div{white-space:nowrap}
+.lint{display:inline-block;line-height:1.08em;padding-top:.04em;background:#C9A45C;color:#121110;margin-left:-88px;padding-left:88px;padding-right:18px}
+.footer{position:absolute;left:76px;top:1176px;width:428px;height:114px}
+.corner{position:absolute;right:92px;top:1246px;color:#9A958C;font-weight:600;font-size:20px;letter-spacing:5px;text-transform:uppercase}
+.ask{position:absolute;left:88px;top:854px;color:#C9A45C;font-weight:600;font-size:22px;letter-spacing:5px;text-transform:uppercase}
+.pill{position:absolute;left:88px;width:904px;height:112px;border-radius:56px;display:flex;align-items:center;gap:26px;
+  padding-left:26px;font-weight:600;font-size:38px}
+.pill .c{width:56px;height:56px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
+.off{border:3px solid #3A3834;color:#EDEAE3;background:transparent}
+.off .c{border:3px solid #9A958C}
+.hover{border:3px solid #5A564F;color:#EDEAE3;background:#1C1A18}
+.hover .c{border:3px solid #9A958C}
+.sel{border:3px solid #EDEAE3;background:#EDEAE3;color:#121110}
+.sel .c{background:#C9A45C}
+</style></head><body><div id='root'><div class="label">Oud en nieuw</div><div style="position:absolute;left:868px;top:72px;width:124px;height:124px;border-radius:22px;border:3px solid #C9A45C;background:#1C1A18;box-shadow:0 10px 0 #2A2724;display:flex;align-items:center;justify-content:center"><svg width="58" height="58" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z" fill="none" stroke="#C9A45C" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div class="head" style="top:330px;font-size:180px;line-height:192px"><div>Op een</div><div>sterk</div><div><span class="lint">2027.</span></div></div><div style="position:absolute;left:88px;top:946px;width:880px;color:#EDEAE3;font-weight:500;font-size:34px;line-height:1.35">Bedankt voor een mooi jaar. Een gezond en succesvol nieuwjaar.</div><img class="footer" src="footer.png"><div class="corner">Gelukkig nieuwjaar</div></div><script>
+const CHECK = "<svg width=\"30\" height=\"30\" viewBox=\"0 0 30 30\"><path d=\"M6 15.5 L12.5 22 L24 9\" fill=\"none\" stroke=\"#121110\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
+function setPill(i, st){
+  const p = document.querySelectorAll('.pill')[i];
+  p.className = 'pill ' + st;
+  p.querySelector('.c').innerHTML = st === 'sel' ? CHECK : '';
+}
+let cur, ripple;
+function init(){
+  const root = document.getElementById('root');
+  ripple = document.createElement('div');
+  ripple.style.cssText = 'position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:999px;border:5px solid #C9A45C;opacity:0;pointer-events:none';
+  root.appendChild(ripple);
+  cur = document.createElement('div');
+  cur.style.cssText = 'position:absolute;left:0;top:0;width:58px;height:84px;transform-origin:4px 4px;pointer-events:none';
+  cur.innerHTML = '<svg width="58" height="84" viewBox="0 0 29 42"><path d="M2 2 L2 34 L10 27 L16 40 L22 37 L16 24.5 L27 24.5 Z" fill="#EDEAE3" stroke="#121110" stroke-width="2.5" stroke-linejoin="round"></path></svg>';
+  root.appendChild(cur);
+  return [...document.querySelectorAll('.pill')].map(p => [p.offsetLeft, p.offsetTop, p.offsetWidth, p.offsetHeight]);
+}
+function frame(s){
+  s.states.forEach((st, i) => setPill(i, st));
+  cur.style.transform = `translate(${s.x - 4}px, ${s.y - 4}px) scale(${s.scale})`;
+  ripple.style.left = s.x + 'px'; ripple.style.top = s.y + 'px';
+  ripple.style.opacity = s.rOp; ripple.style.transform = `scale(${s.rScale})`;
+}
+</script></body></html>
